@@ -1357,7 +1357,19 @@
       .scenario-toggle .plus { text-decoration: none !important; }
       .sim-stat-desc { display: none !important; }
     </style>
-  </head>
+  <style>
+/* animações sempre ativas na versão compartilhada */
+.ecg-line{animation:ecg-draw 6s linear infinite !important;animation-play-state:running !important;}
+.steps-track{transition:transform .9s cubic-bezier(.22,1,.36,1) !important;}
+.steps-track .step-card{transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1) !important;}
+@media (prefers-reduced-motion: reduce){
+ .ecg-line{animation:ecg-draw 6s linear infinite !important;}
+ .steps-track{transition:transform .9s cubic-bezier(.22,1,.36,1) !important;}
+ .steps-track .step-card{transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1) !important;}
+ *{animation-duration:inherit !important;transition-duration:inherit !important;}
+}
+</style>
+</head>
   <body>
     <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
     <div id="progress-bar" aria-hidden="true"></div>
